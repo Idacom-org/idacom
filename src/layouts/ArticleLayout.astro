@@ -1,0 +1,87 @@
+---
+import Layout from "./Layout.astro";
+import Icon from "../components/Icon.astro";
+import { posts, wix } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  date: string;
+  iso?: string;
+  slug: string;
+}
+const { title, description, author, date, iso, slug } = Astro.props;
+const initials = author
+  .split(/\s+/)
+  .map((w) => w[0])
+  .slice(0, 2)
+  .join("")
+  .toUpperCase();
+const related = posts.filter((p) => p.slug !== slug).slice(0, 3);
+---
+
+<Layout title={`${title} — IDACOM`} description={description}>
+  <article>
+    <header class="article-head">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Ruta">
+          <a href="/">Inicio</a>
+          <Icon name="chevron-right" size={14} />
+          <a href="/noticias">Noticias</a>
+        </nav>
+        <h1>{title}</h1>
+        <div class="byline">
+          <span class="byline__avatar" aria-hidden="true">{initials}</span>
+          <div>
+            <strong>{author}</strong>
+            <span><time datetime={iso}>{date}</time> · 1 min de lectura</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container container--narrow">
+      <slot name="media" />
+      <div class="prose article-body">
+        <slot />
+      </div>
+
+      <div class="share">
+        <span class="share__label">Compartir esta noticia</span>
+        <div class="share__links">
+          <a data-share="facebook" href="#" target="_blank" rel="noopener" aria-label="Compartir en Facebook"><Icon name="facebook" size={16} /></a>
+          <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Compartir en X"><Icon name="x" size={15} /></a>
+          <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn"><Icon name="linkedin" size={15} /></a>
+          <button data-copy-link aria-label="Copiar enlace"><Icon name="link" size={17} /></button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--cream" style="margin-top: clamp(4rem, 8vw, 6rem)">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Sigue leyendo</span>
+          <h2 style="font-size: var(--step-3)">Más noticias</h2>
+        </div>
+        <a href="/noticias" class="link-arrow">Todas las noticias <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="grid grid--3">
+        {
+          related.map((p) => (
+            <a href={`/news/${p.slug}`} class="news-card">
+              <div class="news-card__media">
+                {p.image && <img src={wix(p.image, 640, 400)} alt="" loading="lazy" />}
+                {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
+              </div>
+              <div class="news-card__meta"><time datetime={p.iso}>{p.date}</time></div>
+              <h3>{p.title}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+  image?: string;
+  crumbs?: { href: string; label: string }[];
+}
+const { title, eyebrow, subtitle, image = "/hero-2.jpg", crumbs = [] } = Astro.props;
+---
+
+<section class="page-head">
+  <img class="page-head__bg" src={image} alt="" aria-hidden="true" />
+  <div class="container">
+    <div class="page-head__inner">
+      <nav class="breadcrumb" aria-label="Ruta">
+        <a href="/">Inicio</a>
+        {
+          crumbs.map((c) => (
+            <>
+              <Icon name="chevron-right" size={14} />
+              <a href={c.href}>{c.label}</a>
+            </>
+          ))
+        }
+        <Icon name="chevron-right" size={14} />
+        <span aria-current="page">{eyebrow ?? title}</span>
+      </nav>
+      <h1>{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

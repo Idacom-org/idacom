@@ -1,499 +1,381 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import { site, posts, videos, funders, wix } from "../data/site";
+
+const heroSlides = ["/hero-1.jpg", "/hero-4.jpg", "/hero-2.jpg", "/hero-3.jpg"];
+const yearsActive = new Date().getFullYear() - site.founded;
+
+const stats = [
+  { value: 1983, from: 1950, label: "Año de fundación" },
+  { value: 223, label: "Proyectos completados" },
+  { value: 70, label: "Proveedores" },
+  { value: 192, label: "Premios y reconocimientos" },
+];
+
+const areas = [
+  { icon: "droplet", title: "Agua y saneamiento", text: "Sistemas de agua potable, baños y saneamiento básico para familias de bateyes y comunidades rurales." },
+  { icon: "home", title: "Vivienda digna", text: "Erradicación de barracones y construcción de viviendas seguras, con prevención de riesgos ante desastres." },
+  { icon: "scale", title: "Igualdad de género", text: "Prevención de la violencia de género, acceso a la justicia y acompañamiento psicológico a mujeres y niñas." },
+  { icon: "pulse", title: "Salud comunitaria", text: "Fortalecimiento de redes comunitarias de salud y hogares de atención sanitaria básica." },
+  { icon: "users", title: "Desarrollo económico", text: "Cooperativismo, asociacionismo y generación de ingresos con enfoque de género y sostenibilidad." },
+  { icon: "sprout", title: "Medio ambiente y emergencias", text: "Reforestación, limpieza de playas, siembra de arrecifes y respuesta humanitaria ante crisis como la COVID-19." },
+];
+
+const featured = [
+  { title: "Entrega de viviendas", place: "San Pedro de Macorís", img: "https://static.wixstatic.com/media/ea7cef_e9d7de15fc3c4b7e91b0311db008827f~mv2.jpg/v1/fill/w_455,h_468/ea7cef_e9d7de15fc3c4b7e91b0311db008827f~mv2.jpg" },
+  { title: "Limpieza de playas", place: "Samaná", img: "https://static.wixstatic.com/media/ea7cef_c105d432c44b4953b2c8ed35b61a88a5~mv2.jpg/v1/fill/w_910,h_936/ea7cef_c105d432c44b4953b2c8ed35b61a88a5~mv2.jpg" },
+  { title: "Jornada de reforestación", place: "República Dominicana", img: "https://static.wixstatic.com/media/ea7cef_91a6ef6c68764822b4ab2ffb2166fecc~mv2.jpg/v1/fill/w_720,h_741/ea7cef_91a6ef6c68764822b4ab2ffb2166fecc~mv2.jpg" },
+  { title: "Plantación de arrecifes", place: "República Dominicana", img: "https://static.wixstatic.com/media/ea7cef_422e11aa11f04d2aa478a01322c2530d~mv2.jpg/v1/fill/w_910,h_936/ea7cef_422e11aa11f04d2aa478a01322c2530d~mv2.jpg" },
+];
+
+const gallery = [
+  { caption: "Entrega de viviendas", img: "https://static.wixstatic.com/media/ea7cef_7088dbbacb414a708ea02e3d37d2460d~mv2.jpeg/v1/fill/w_300,h_300/ea7cef_7088dbbacb414a708ea02e3d37d2460d~mv2.jpeg" },
+  { caption: "Taller de masculinidad", img: "https://static.wixstatic.com/media/ea7cef_f0b1ca9bed264700badf7395acb21d48~mv2.jpg/v1/fill/w_300,h_227/IMG-20201114-WA0007.jpg" },
+  { caption: "Tanque en construcción", img: "https://static.wixstatic.com/media/ea7cef_21afa4210f62401ba3b74a03f6ea4f7c~mv2.jpg/v1/fill/w_300,h_227/IMG-20201121-WA0005.jpg" },
+  { caption: "Distribución de kits alimenticios", img: "https://static.wixstatic.com/media/ea7cef_78b357513f474573bd89d38b74a34600~mv2.jpg/v1/fill/w_400,h_300/ea7cef_78b357513f474573bd89d38b74a34600~mv2.jpg" },
+  { caption: "Taller de derechos de la mujer", img: "https://static.wixstatic.com/media/ea7cef_5d7de041bab0485b8645afd494d180a7~mv2.jpeg/v1/fill/w_400,h_300/ea7cef_5d7de041bab0485b8645afd494d180a7~mv2.jpeg" },
+];
+
+const [lead, ...rest] = posts;
 ---
 
-<Layout
-  title="Instituto De Acción Comunitaria - IDACOM"
-  description="Instituto de Acción Comunitaria Inc. (IDAC) - Organización No Gubernamental dedicada al desarrollo integral de comunidades vulnerables en República Dominicana"
->
-  <!-- Hero Section -->
-  <section id="inicio" class="hero">
-    <div class="hero-background">
-      <div class="hero-slideshow">
-        <div class="hero-slide active" style="background-image: url('/1.png')"></div>
-        <div class="hero-slide" style="background-image: url('/2.png')"></div>
-        <div class="hero-slide" style="background-image: url('/3.png')"></div>
-        <div class="hero-slide" style="background-image: url('/4.png')"></div>
-      </div>
-      <div class="hero-overlay"></div>
+<Layout title="IDACOM — Instituto de Acción Comunitaria">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__media" aria-hidden="true">
+      {heroSlides.map((src, i) => (
+        <img class={`hero__slide ${i === 0 ? "is-active" : ""}`} src={src} alt="" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
+      ))}
     </div>
-
-    <div class="hero-content">
-      <h1 class="hero-title">Instituto De Acción Comunitaria</h1>
-      <p class="hero-subtitle">
-        Trabajando por el desarrollo integral de las comunidades más
-        vulnerables de República Dominicana
-      </p>
-      <div class="hero-buttons">
-        <a href="#nosotros" class="btn btn-primary neon-glow pulse-animation"
-          >Conoce Más</a
-        >
-        <a href="tel:809-238-5843" class="btn btn-secondary magnetic-btn">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
-            ></path>
-          </svg>
-          809-238-5843
-        </a>
+    <div class="container">
+      <div class="hero__content">
+        <span class="hero__badge reveal"><b>{yearsActive} AÑOS</b> <span><span class="hide-sm">Organización </span>sin fines de lucro · Desde {site.founded}</span></span>
+        <h1 class="reveal" style="--d:.08s">Desarrollo integral para las comunidades <em>más vulnerables</em> de República Dominicana</h1>
+        <p class="hero__lead reveal" style="--d:.16s">
+          Acompañamos a comunidades suburbanas, rurales y bateyes de San Cristóbal, San Pedro de Macorís y Monte Plata
+          para mejorar su calidad de vida con dignidad, participación y respeto.
+        </p>
+        <div class="hero__actions reveal" style="--d:.24s">
+          <a href="#areas" class="btn btn-light">Conoce nuestro trabajo <Icon name="arrow-right" size={18} class="icon-arrow-right" /></a>
+          <a href="#donacion" class="btn btn-ghost-light"><Icon name="heart" size={18} /> Apoya nuestra labor</a>
+        </div>
       </div>
-
-      <div class="social-links">
-        <a
-          href="https://www.facebook.com/profile.php?id=100008531234808"
-          target="_blank"
-          rel="noopener"
-          aria-label="Facebook"
-        >
-          <img
-            src="https://static.wixstatic.com/media/e316f544f9094143b9eac01f1f19e697.png/v1/fill/w_39,h_39,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e316f544f9094143b9eac01f1f19e697.png"
-            alt="Facebook"
-          />
-        </a>
-        <a
-          href="https://twitter.com/IDACOficialRD?s=08"
-          target="_blank"
-          rel="noopener"
-          aria-label="Twitter"
-        >
-          <img
-            src="https://static.wixstatic.com/media/9c4b521dd2404cd5a05ed6115f3a0dc8.png/v1/fill/w_39,h_39,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9c4b521dd2404cd5a05ed6115f3a0dc8.png"
-            alt="Twitter"
-          />
-        </a>
-        <a
-          href="https://youtube.com/channel/UCOwNIHQkYG3ZBdP-euoLBJw"
-          target="_blank"
-          rel="noopener"
-          aria-label="YouTube"
-        >
-          <img
-            src="https://static.wixstatic.com/media/a1b09fe8b7f04378a9fe076748ad4a6a.png/v1/fill/w_39,h_39,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a1b09fe8b7f04378a9fe076748ad4a6a.png"
-            alt="YouTube"
-          />
-        </a>
-        <a
-          href="https://instagram.com/idacom.rd"
-          target="_blank"
-          rel="noopener"
-          aria-label="Instagram"
-        >
-          <img
-            src="https://static.wixstatic.com/media/8d6893330740455c96d218258a458aa4.png/v1/fill/w_39,h_39,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8d6893330740455c96d218258a458aa4.png"
-            alt="Instagram"
-          />
-        </a>
-      </div>
+    </div>
+    <div class="hero__dots" aria-hidden="true">
+      {heroSlides.map((_, i) => <button class={`hero__dot ${i === 0 ? "is-active" : ""}`} tabindex="-1" />)}
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="nosotros" class="about">
+  <!-- STATS -->
+  <div class="stats-wrap">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">NOSOTROS</h2>
-        <div class="section-divider"></div>
-      </div>
-
-      <div class="about-content">
-        <div class="about-text">
-          <p>
-            El Instituto de Acción Comunitaria Inc. –IDAC– es una Organización
-            No Gubernamental de servicio público a la comunidad, que orienta
-            sus actividades hacia la superación de los factores que generan
-            las condiciones de resagamiento y vulnerabilidad de comunidades
-            suburbanas y rurales en la provincia de San Cristóbal, en bateyes
-            azucareros y comunidades cañeras no bateyanas, así como en las
-            provincias de San Pedro de Macorís y Monte Plata.
-          </p>
-
-          <p>
-            El IDAC presta especial atención a las comunidades ubicadas en
-            lugares marginados, con la finalidad de promover los mayores
-            niveles en las condiciones y calidad de vida de hombres y mujeres
-            para un pleno disfrute de un ambiente sano, acogedor y motivador.
-          </p>
-
-          <p>
-            El IDAC fue fundado el 28 de julio del 1983. El 14 de noviembre
-            del 1992, recibe el beneficio de la incorporación legal, en
-            conformidad a la Ley 520 del 1920, mediante Decreto 325-92. Esta
-            ley fue sustituida por la Ley 122-05 de fecha 3 de mayo del 2005.
-          </p>
-        </div>
-
-        <div class="about-stats">
-          <div class="stat-card card-glow">
-            <div class="stat-number" data-count="1983">1983</div>
-            <div class="stat-label">Año de Surgimiento</div>
+      <dl class="stats reveal">
+        {stats.map((s) => (
+          <div class="stat">
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="stat__value" data-count={s.value} data-from={s.from}>{s.value}</dd>
+            <dd class="stat__label" aria-hidden="true">{s.label}</dd>
           </div>
-          <div class="stat-card card-glow">
-            <div class="stat-number" data-count="223">223</div>
-            <div class="stat-label">Proyectos Completados</div>
-          </div>
-          <div class="stat-card card-glow">
-            <div class="stat-number" data-count="70">70</div>
-            <div class="stat-label">Proveedores</div>
-          </div>
-          <div class="stat-card card-glow">
-            <div class="stat-number" data-count="192">192</div>
-            <div class="stat-label">Premios y Reconocimientos</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mission-vision">
-        <div class="mv-card">
-          <h3>Visión</h3>
-          <p>
-            Constituir un medio de acción social, comprometido con las luchas
-            y desafíos de los sectores populares de nuestro pueblo; haciendo
-            causa común en la decisión de procurar cambios significativos,
-            para la construcción de una sociedad cuanto más justa e
-            incluyente, más digna y más humana para todos.
-          </p>
-        </div>
-        <div class="mv-card">
-          <h3>Misión</h3>
-          <p>
-            Orientar y promover el desarrollo integral de las poblaciones
-            comunitarias más empobrecidas y vulnerables de República
-            Dominicana; mediante la implementación de planes, programas,
-            proyectos y actividades, tendentes a transformar las condiciones y
-            calidad de vida de las poblaciones meta del IDAC, en un marco de
-            respeto mutuo y participación democrática y solidaria.
-          </p>
-        </div>
-      </div>
+        ))}
+      </dl>
     </div>
-  </section>
+  </div>
 
-  <!-- Projects Section -->
-  <section id="proyectos" class="projects">
+  <!-- ABOUT -->
+  <section class="section" id="nosotros">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">PROYECTOS</h2>
-      </div>
-
-      <div class="projects-grid">
-        <div class="project-card premium-glow stagger-animation">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_e9d7de15fc3c4b7e91b0311db008827f~mv2.jpg/v1/fill/w_455,h_468,al_c,q_80,enc_avif,quality_auto/ea7cef_e9d7de15fc3c4b7e91b0311db008827f~mv2.jpg"
-            alt="Entrega de viviendas"
-          />
-          <div class="project-overlay">
-            <h3>Entrega de viviendas (SPM)</h3>
-          </div>
-        </div>
-        <div class="project-card premium-glow stagger-animation">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_c105d432c44b4953b2c8ed35b61a88a5~mv2.jpg/v1/fill/w_910,h_936,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ea7cef_c105d432c44b4953b2c8ed35b61a88a5~mv2.jpg"
-            alt="Limpiezas de playas"
-          />
-          <div class="project-overlay">
-            <h3>Limpiezas de playas (Samaná)</h3>
-          </div>
-        </div>
-        <div class="project-card premium-glow stagger-animation">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_91a6ef6c68764822b4ab2ffb2166fecc~mv2.jpg/v1/fill/w_720,h_741,al_c,q_85,enc_avif,quality_auto/ea7cef_91a6ef6c68764822b4ab2ffb2166fecc~mv2.jpg"
-            alt="Jornada de reforestación"
-          />
-          <div class="project-overlay">
-            <h3>Jornada de reforestación</h3>
-          </div>
-        </div>
-        <div class="project-card premium-glow stagger-animation">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_422e11aa11f04d2aa478a01322c2530d~mv2.jpg/v1/fill/w_910,h_936,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ea7cef_422e11aa11f04d2aa478a01322c2530d~mv2.jpg"
-            alt="Plantación de arrecifes"
-          />
-          <div class="project-overlay">
-            <h3>Plantación de arrecifes</h3>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- News Section -->
-  <section id="noticias" class="news">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">NOTICIAS</h2>
-      </div>
-
-      <div class="news-grid">
-        <article class="news-card featured">
-          <div class="news-image">
-            <img
-              src="https://static.wixstatic.com/media/ea7cef_7cd154eb224a41169dde1530fb97b008~mv2.jpeg/v1/fill/w_180,h_180,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-07-08%20at%2010_02_26%20AM.jpeg"
-              alt="Reunión Zoom"
-            />
-          </div>
-          <div class="news-content">
-            <h3>
-              Invitando a una reunión de Zoom programada. Enfocado en la
-              comunidad y los hogares
-            </h3>
-            <p>
-              Instituto de Acción Comunitaria IDACOM le está invitando a una
-              reunión de Zoom programada. Tema: Reciclaje: Enfocado en la
-              comunidad y...
+      <div class="about">
+        <div class="about__text">
+          <span class="eyebrow reveal">Quiénes somos</span>
+          <h2 class="reveal">Una organización al servicio de la <em class="accent">comunidad</em></h2>
+          <div class="prose reveal">
+            <p class="lead">
+              El Instituto de Acción Comunitaria Inc. —IDAC— es una Organización No Gubernamental de servicio público
+              que orienta sus actividades a superar los factores que generan rezago y vulnerabilidad en comunidades
+              suburbanas y rurales.
             </p>
-            <div class="news-meta">
-              <span class="author">idacom1983</span>
-              <span class="date">8 Jul 2025</span>
-            </div>
+            <p>
+              Trabajamos en la provincia de San Cristóbal, en bateyes azucareros y comunidades cañeras no bateyanas, así
+              como en las provincias de San Pedro de Macorís y Monte Plata. Prestamos especial atención a las comunidades
+              ubicadas en lugares marginados, para promover mejores condiciones y calidad de vida de hombres y mujeres, en
+              un ambiente sano, acogedor y motivador.
+            </p>
           </div>
+          <dl class="facts reveal">
+            <div><dt>Fundación</dt><dd>28 de julio de 1983</dd></div>
+            <div><dt>Incorporación legal</dt><dd>Decreto 325-92 (1992)</dd></div>
+            <div><dt>Marco legal vigente</dt><dd>Ley 122-05</dd></div>
+            <div><dt>Ámbito</dt><dd>República Dominicana</dd></div>
+          </dl>
+        </div>
+        <div class="about__media reveal" style="--d:.1s">
+          <img src={wix(featured[0].img, 800, 1000)} alt="Entrega de viviendas en San Pedro de Macorís" loading="lazy" />
+          <img class="about__media-sm" src={wix(gallery[3].img, 500, 500)} alt="Jornada de entrega de kits alimenticios" loading="lazy" />
+          <div class="about__card">
+            <strong>+{yearsActive}</strong>
+            <span>años acompañando a comunidades dominicanas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mv">
+        <article class="mv__card reveal">
+          <span class="eyebrow">Misión</span>
+          <h3>Lo que hacemos</h3>
+          <p>
+            Orientar y promover el desarrollo integral de las poblaciones comunitarias más empobrecidas y vulnerables de
+            República Dominicana, mediante la implementación de planes, programas, proyectos y actividades tendentes a
+            transformar sus condiciones y calidad de vida, en un marco de respeto mutuo y participación democrática y
+            solidaria.
+          </p>
         </article>
-
-        <article class="news-card">
-          <div class="news-image">
-            <img
-              src="https://static.wixstatic.com/media/ea7cef_32c9f889d9c34dab93f1dd5969461741~mv2.jpg/v1/fill/w_168,h_300,fp_0.50_0.50,q_90,enc_avif,quality_auto/ea7cef_32c9f889d9c34dab93f1dd5969461741~mv2.jpg"
-              alt="Caso niño desaparecido"
-            />
-          </div>
-          <div class="news-content">
-            <h3>
-              ¿Qué se sabe hasta ahora sobre el caso del niño desaparecido en
-              Jarabacoa?
-            </h3>
-            <p>
-              Las autoridades han reconstruido la escena donde Roldanis
-              Calderón, de tres años, fue visto por última vez...
-            </p>
-            <div class="news-meta">
-              <span class="author">idacom1983</span>
-              <span class="date">3 Abr 2025</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="news-card">
-          <div class="news-content">
-            <h3>DETENGAMOS YA LA VIOLENCIA DE GÉNERO E INTRAFAMILIAR</h3>
-            <p>
-              Como una verdadera epidemia que amenaza la vida de la mujer
-              dominicana califica hoy el Instituto de Acción Comunitaria
-              IDACOM la...
-            </p>
-            <div class="news-meta">
-              <span class="author">idacom1983</span>
-              <span class="date">3 Abr 2025</span>
-            </div>
-          </div>
+        <article class="mv__card mv__card--dark reveal" style="--d:.1s">
+          <span class="eyebrow">Visión</span>
+          <h3>Hacia dónde vamos</h3>
+          <p>
+            Constituir un medio de acción social comprometido con las luchas y desafíos de los sectores populares de
+            nuestro pueblo, haciendo causa común en la decisión de procurar cambios significativos para la construcción
+            de una sociedad más justa e incluyente, más digna y más humana para todos.
+          </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Videos Section -->
-  <section class="videos">
+  <!-- AREAS -->
+  <section class="section section--cream" id="areas">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">VIDEOS DESTACADOS</h2>
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow reveal">Áreas de trabajo</span>
+          <h2 class="reveal">Intervenciones integrales, centradas en las personas</h2>
+        </div>
+        <a href="/proyectos" class="btn btn-outline reveal">Ver proyectos <Icon name="arrow-right" size={18} class="icon-arrow-right" /></a>
       </div>
-
-      <div class="video-slider-container">
-        <button class="video-slider-btn prev" aria-label="Video anterior">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-          </svg>
-        </button>
-
-        <div class="videos-slider">
-          <div class="video-card">
-            <iframe
-              src="https://www.youtube.com/embed/_C0b-VwUEw8"
-              title="Género, Prevención y Educación"
-              allowfullscreen></iframe>
-            <h4>Género, Prevención y Educación</h4>
-          </div>
-          <div class="video-card">
-            <iframe
-              src="https://www.youtube.com/embed/N6qscSpO2ic"
-              title="Instituto de Acción Comunitaria inicia proyecto"
-              allowfullscreen></iframe>
-            <h4>Instituto de Acción Comunitaria inicia proyecto de mejora</h4>
-          </div>
-          <div class="video-card">
-            <iframe
-              src="https://www.youtube.com/embed/Yc0IPKmbg5A"
-              title="Proyectos IDACOM"
-              allowfullscreen></iframe>
-            <h4>Vídeo explicativo sobre los Proyectos que ejecuta IDACOM</h4>
-          </div>
-        </div>
-
-        <button class="video-slider-btn next" aria-label="Video siguiente">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="video-slider-dots"></div>
-    </div>
-  </section>
-
-  <!-- Gallery Section -->
-  <section id="galeria" class="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">GALERÍA</h2>
-      </div>
-
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_6774acc101aa4ebf934550b99f1700f1~mv2.jpg/v1/fill/w_300,h_227,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Rostro%20de%20Mujer%20(Boletin).jpg"
-            alt="Entrega de viviendas"
-          />
-          <div class="gallery-overlay">
-            <h4>ENTREGA DE VIVIENDAS</h4>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_f0b1ca9bed264700badf7395acb21d48~mv2.jpg/v1/fill/w_300,h_227,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG-20201114-WA0007.jpg"
-            alt="Taller masculinidad"
-          />
-          <div class="gallery-overlay">
-            <h4>TALLER MASCULINIDAD</h4>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img
-            src="https://static.wixstatic.com/media/ea7cef_21afa4210f62401ba3b74a03f6ea4f7c~mv2.jpg/v1/fill/w_300,h_227,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG-20201121-WA0005.jpg"
-            alt="Tanque en construcción"
-          />
-          <div class="gallery-overlay">
-            <h4>TANQUE EN CONSTRUCCIÓN</h4>
-          </div>
-        </div>
+      <div class="areas reveal">
+        {areas.map((a) => (
+          <article class="area">
+            <span class="area__icon"><Icon name={a.icon} size={24} /></span>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Financiers Section -->
-  <section class="financiers">
+  <!-- FEATURED PROJECTS -->
+  <section class="section" id="proyectos">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">FINANCIADORES</h2>
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow reveal">En el terreno</span>
+          <h2 class="reveal">Proyectos que transforman realidades</h2>
+          <p class="reveal">Viviendas, agua potable, medio ambiente y derechos: así se ve nuestro trabajo en las comunidades.</p>
+        </div>
+        <a href="/proyectos" class="link-arrow reveal">Todos los proyectos <Icon name="arrow-right" size={18} /></a>
       </div>
-
-      <div class="financiers-grid">
-        <div class="financier-card">
-          <h4>Agencia Asturiana de Cooperación</h4>
-          <a href="https://www.cooperacionasturiana.com/" target="_blank"
-            >cooperacionasturiana.com</a
-          >
-        </div>
-        <div class="financier-card">
-          <h4>
-            Agencia Española de Cooperación Internacional para el Desarrollo
-            (AECID)
-          </h4>
-          <a href="https://www.aecid.es/ES" target="_blank">aecid.es</a>
-        </div>
-        <div class="financier-card">
-          <h4>Unión Europea</h4>
-          <a href="https://europa.eu/european-union/index_es" target="_blank"
-            >europa.eu</a
-          >
-        </div>
-        <div class="financier-card">
-          <h4>Xunta de Galicia</h4>
-          <a href="https://www.xunta.gal/portada" target="_blank">xunta.gal</a
-          >
-        </div>
+      <div class="grid grid--4">
+        {featured.map((p, i) => (
+          <a href="/proyectos" class="feature-card reveal" style={`--d:${i * 0.08}s`}>
+            <img src={wix(p.img, 600, 800)} alt={p.title} loading="lazy" />
+            <div class="feature-card__body">
+              <span class="tag tag--light"><Icon name="pin" size={12} /> {p.place}</span>
+              <h3>{p.title}</h3>
+              <span class="feature-card__cta">Conocer más <Icon name="arrow-right" size={16} /></span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contacto" class="contact">
+  <!-- NEWS -->
+  <section class="section section--white" id="noticias">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">CONTACTO</h2>
-        <div class="section-divider"></div>
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow reveal">Actualidad</span>
+          <h2 class="reveal">Noticias y comunicados</h2>
+        </div>
+        <a href="/noticias" class="link-arrow reveal">Ver todas las noticias <Icon name="arrow-right" size={18} /></a>
       </div>
 
-      <div class="contact-content">
-        <div class="contact-info">
-          <h3>Oficina Principal</h3>
-          <div class="contact-item">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-              ></path>
-            </svg>
-            <span
-              >C\ Benigno Filomeno de Rojas, #313, zona Universitaria,
-              Distrito Nacional.</span
-            >
-          </div>
-          <div class="contact-item">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
-              ></path>
-            </svg>
-            <a href="mailto:idacom1983@hotmail.com">idacom1983@hotmail.com</a>
-          </div>
-          <div class="contact-item">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
-              ></path>
-            </svg>
-            <span>Teléfono: 809-238-5843</span>
-          </div>
+      <a href={`/news/${lead.slug}`} class="news-card news-card--featured reveal">
+        <div class="news-card__media">
+          <img src={wix(lead.image!, 900, 675)} alt="" loading="lazy" />
         </div>
+        <div class="news-card__body">
+          <div class="news-card__meta"><span class="tag">Destacado</span><time datetime={lead.iso}>{lead.date}</time></div>
+          <h3>{lead.title}</h3>
+          <p>{lead.excerpt}</p>
+          <span class="link-arrow">Leer noticia <Icon name="arrow-right" size={18} /></span>
+        </div>
+      </a>
 
-        <form class="contact-form" id="contactForm">
-          <h3>Preguntas</h3>
+      <div class="grid grid--3" style="margin-top: clamp(3rem, 6vw, 4.5rem)">
+        {rest.map((p, i) => (
+          <a href={`/news/${p.slug}`} class="news-card reveal" style={`--d:${i * 0.08}s`}>
+            <div class="news-card__media">
+              <img src={wix(p.image!, 640, 400)} alt="" loading="lazy" />
+              {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
+            </div>
+            <div class="news-card__meta"><time datetime={p.iso}>{p.date}</time><span class="dot" />{p.author}</div>
+            <h3>{p.title}</h3>
+            <p>{p.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow reveal">Videos destacados</span>
+          <h2 class="reveal">Nuestro trabajo, en primera persona</h2>
+        </div>
+        <a href="https://youtube.com/channel/UCOwNIHQkYG3ZBdP-euoLBJw" target="_blank" rel="noopener" class="btn btn-ghost-light reveal">
+          <Icon name="youtube" size={18} /> Canal de YouTube
+        </a>
+      </div>
+      <div class="grid grid--3">
+        {videos.map((v, i) => (
+          <div class="video-card reveal" style={`--d:${i * 0.08}s`}>
+            <button class="video-embed" data-youtube={v.id} aria-label={`Reproducir: ${v.title}`}>
+              <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <span class="video-embed__btn"><Icon name="play" size={24} /></span>
+            </button>
+            <h4>{v.title}</h4>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow reveal">Galería</span>
+          <h2 class="reveal">Momentos que nos inspiran</h2>
+        </div>
+        <a href="/galeria" class="link-arrow reveal">Ver galería completa <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="mosaic reveal">
+        {gallery.map((g, i) => (
+          <button class="tile" data-lightbox="home" data-caption={g.caption} data-full={wix(g.img, 1400, 1050)}>
+            <img src={wix(g.img, i === 0 ? 900 : 600, i === 0 ? 900 : 450)} alt={g.caption} loading="lazy" />
+            <span class="tile__caption">{g.caption}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDERS -->
+  <section class="section section--tight section--cream">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Financiadores</span>
+        <h2 class="reveal" style="font-size: var(--step-3)">Con el respaldo de la cooperación internacional</h2>
+      </div>
+      <div class="funders reveal">
+        {funders.map((f) => (
+          <a class="funder" href={f.href} target="_blank" rel="noopener">
+            <span class="funder__short">{f.short}</span>
+            <span class="funder__name">{f.name}</span>
+            <span class="funder__url">{new URL(f.href).hostname.replace("www.", "")} <Icon name="arrow-up-right" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="section" id="donacion">
+    <div class="container">
+      <div class="cta-band reveal">
+        <img class="cta-band__bg" src="/hero-4.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div>
+          <span class="eyebrow">Apoya nuestra labor</span>
+          <h2>Tu apoyo transforma comunidades</h2>
           <p>
-            Para todo tipo de preguntas, comentarios e inquietudes; por favor
-            llámanos: 809-238-5843, o completa el formulario a continuación
+            Cada aporte se traduce en agua potable, viviendas dignas y oportunidades para las familias que más lo
+            necesitan. Si deseas colaborar con nuestros proyectos o realizar una donación, escríbenos o llámanos y te
+            orientaremos.
           </p>
+        </div>
+        <div class="cta-band__actions">
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent("Quiero apoyar a IDACOM")}`} class="btn btn-light"><Icon name="mail" size={18} /> Quiero colaborar</a>
+          <a href={site.phoneHref} class="btn btn-ghost-light"><Icon name="phone" size={18} /> {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="form-row">
-            <div class="form-group">
+  <!-- CONTACT -->
+  <section class="section section--white" id="contacto">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <span class="eyebrow reveal">Contacto</span>
+          <h2 class="reveal" style="margin-top:1rem">Hablemos</h2>
+          <p class="lead muted reveal" style="margin-top:1rem">
+            Para preguntas, comentarios o propuestas de colaboración, contáctanos por cualquiera de estos medios.
+          </p>
+          <div class="contact__list reveal">
+            <div class="contact__item">
+              <span class="contact__icon"><Icon name="pin" size={20} /></span>
+              <div><small>Oficina principal</small><span>{site.address}</span></div>
+            </div>
+            <div class="contact__item">
+              <span class="contact__icon"><Icon name="phone" size={20} /></span>
+              <div><small>Teléfono</small><a href={site.phoneHref}>{site.phone}</a></div>
+            </div>
+            <div class="contact__item">
+              <span class="contact__icon"><Icon name="mail" size={20} /></span>
+              <div><small>Correo electrónico</small><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="contactForm" data-to={site.email}>
+          <h3>Envíanos un mensaje</h3>
+          <p>Completa el formulario y te responderemos a la mayor brevedad.</p>
+          <div class="form-grid">
+            <div class="field">
               <label for="nombre">Nombre</label>
-              <input type="text" id="nombre" name="nombre" required />
+              <input type="text" id="nombre" name="nombre" autocomplete="given-name" required />
             </div>
-            <div class="form-group">
+            <div class="field">
               <label for="apellido">Apellido</label>
-              <input type="text" id="apellido" name="apellido" required />
+              <input type="text" id="apellido" name="apellido" autocomplete="family-name" required />
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono <span>(opcional)</span></label>
+              <input type="tel" id="telefono" name="telefono" autocomplete="tel" />
+            </div>
+            <div class="field field--full">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
             </div>
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div class="form-group">
-              <label for="telefono">Teléfono</label>
-              <input type="tel" id="telefono" name="telefono" />
-            </div>
+          <div class="form-foot">
+            <small>Al enviar se abrirá tu aplicación de correo con el mensaje listo.</small>
+            <button type="submit" class="btn btn-primary">Enviar mensaje <Icon name="send" size={18} /></button>
           </div>
-
-          <div class="form-group">
-            <label for="mensaje">Déjanos un mensaje...</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required
-            ></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary magnetic-btn neon-glow"
-            >Enviar</button
-          >
-          <div id="form-success" class="form-success hidden">
-            ¡Gracias por tu mensaje!
-          </div>
+          <p class="form-status" id="formStatus" role="status">
+            Si tu aplicación de correo no se abrió, escríbenos directamente a {site.email}.
+          </p>
         </form>
       </div>
     </div>
