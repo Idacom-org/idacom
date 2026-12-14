@@ -1,11 +1,14 @@
 ---
-title: Invitando a una reunión de Zoom programada. Enfocado en la comunidad y los hogares
+title: >-
+  Invitando a una reunión de Zoom programada. Enfocado en la comunidad y los
+  hogares - 2026
 date: 2025-07-08
 author: IDACOM
-summary: "Instituto de Acción Comunitaria IDACOM le está invitando a una reunión de Zoom programada. Tema: Reciclaje: Enfocado en la comunidad y los hogares."
+summary: >-
+  Instituto de Acción Comunitaria IDACOM le está invitando a una reunión de Zoom
+  programada. Tema: Reciclaje: Enfocado en la comunidad y los hogares.
 externalImage: https://static.wixstatic.com/media/ea7cef_73baa4e48edd4ab586f44a0d61c2070e~mv2.jpeg/v1/fill/w_740,h_740,fp_0.50_0.50,q_90/ea7cef_73baa4e48edd4ab586f44a0d61c2070e~mv2.webp
 ---
-
 Instituto de Acción Comunitaria IDACOM le está invitando a una reunión de Zoom programada.
 
 > **Tema:** Reciclaje: Enfocado en la comunidad y los hogares
