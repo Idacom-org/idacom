@@ -13,6 +13,7 @@ const {
   description = "Instituto de Acción Comunitaria Inc. (IDACOM): organización sin fines de lucro dedicada desde 1983 al desarrollo integral de las comunidades más vulnerables de República Dominicana.",
 } = Astro.props;
 const currentPath = Astro.url.pathname;
+const canonical = new URL(currentPath.replace(/(.)\/$/, "$1"), Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,9 +23,11 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0a2410" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IDACOM — Instituto de Acción Comunitaria" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_DO" />
