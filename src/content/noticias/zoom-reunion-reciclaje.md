@@ -1,7 +1,7 @@
 ---
 title: >-
   Invitando a una reunión de Zoom programada. Enfocado en la comunidad y los
-  hogares - 2026
+  hogares
 date: 2025-07-08
 author: IDACOM
 summary: >-
