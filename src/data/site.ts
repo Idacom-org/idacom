@@ -43,6 +43,11 @@ export function wix(src: string, w: number, h: number) {
   return src.replace(/\/v1\/fill\/[^/]+\//, `/v1/fill/w_${w},h_${h},al_c,q_85,enc_auto/`);
 }
 
+/** Same as wix(), but scaled to fit a square box instead of cropped. */
+export function wixFit(src: string, size: number) {
+  return wix(src, size, size).replace("/v1/fill/", "/v1/fit/");
+}
+
 /** Documents formerly on idacom.info are still served from Wix's document CDN. */
 export const doc = (file: string) => `https://docs.wixstatic.com/ugd/${file}`;
 
@@ -67,58 +72,6 @@ export const publicaciones = [
   { title: "Estudio Situación Mujer Bateyana", type: "Estudio", file: "ea7cef_03839208a7d141c6b94c7df694ae6764.pdf", size: "28 MB" },
   { title: "Guía de Educación Psicoemocional para Familias", type: "Guía", file: "ea7cef_45ebf78ddb1c498dbd787d8ec76235f6.pdf", size: "11 MB" },
   { title: "Generando Igualdad de Género", type: "Libro", file: "ea7cef_a52a0e13f4974207a61299d6bb33eba3.pdf", size: "12 MB" },
-];
-
-export type Post = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  iso: string;
-  author: string;
-  image?: string;
-  video?: boolean;
-};
-
-export const posts: Post[] = [
-  {
-    slug: "zoom-reunion-reciclaje",
-    title: "Invitando a una reunión de Zoom programada. Enfocado en la comunidad y los hogares",
-    excerpt: "Instituto de Acción Comunitaria IDACOM le está invitando a una reunión de Zoom programada. Tema: Reciclaje: Enfocado en la comunidad y los hogares.",
-    date: "8 jul 2025",
-    iso: "2025-07-08",
-    author: "IDACOM",
-    image: "https://static.wixstatic.com/media/ea7cef_73baa4e48edd4ab586f44a0d61c2070e~mv2.jpeg/v1/fill/w_740,h_740,fp_0.50_0.50,q_90/ea7cef_73baa4e48edd4ab586f44a0d61c2070e~mv2.webp",
-  },
-  {
-    slug: "nino-desaparecido-jarabacoa",
-    title: "¿Qué se sabe hasta ahora sobre el caso del niño desaparecido en Jarabacoa?",
-    excerpt: "Las autoridades han reconstruido la escena donde Roldanis Calderón, de tres años, fue visto por última vez.",
-    date: "3 abr 2025",
-    iso: "2025-04-03",
-    author: "IDACOM",
-    image: "https://static.wixstatic.com/media/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg/v1/fill/w_823,h_463,al_c,lg_1,q_85,enc_avif,quality_auto/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg",
-  },
-  {
-    slug: "violencia-mujeres-republica-dominicana",
-    title: "Violencia contra las mujeres en República Dominicana",
-    excerpt: "En República Dominicana, la violencia de género, incluyendo el feminicidio y la violencia intrafamiliar, es un problema grave.",
-    date: "3 abr 2025",
-    iso: "2025-04-03",
-    author: "Yohanna Guzmán",
-    image: "https://i.ytimg.com/vi/ps3pnO6b28Q/maxresdefault.jpg",
-    video: true,
-  },
-  {
-    slug: "detengamos-violencia-genero",
-    title: "Detengamos ya la violencia de género e intrafamiliar",
-    excerpt: "Como una verdadera epidemia que amenaza la vida de la mujer dominicana califica hoy el Instituto de Acción Comunitaria IDACOM la…",
-    date: "3 abr 2025",
-    iso: "2025-04-03",
-    author: "IDACOM",
-    image: "https://static.wixstatic.com/media/ea7cef_87f6dd388bde4c258d71fb7f7b56236ef001.jpg/v1/fill/w_640,h_360,al_c,q_85/ea7cef_87f6dd388bde4c258d71fb7f7b56236ef001.jpg",
-    video: true,
-  },
 ];
 
 export const videos = [

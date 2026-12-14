@@ -1,27 +1,23 @@
 ---
 import Layout from "./Layout.astro";
 import Icon from "../components/Icon.astro";
-import { posts, wix } from "../data/site";
+import NewsImage from "../components/NewsImage.astro";
+import { getPosts, type Post } from "../data/news";
 
 interface Props {
-  title: string;
-  description: string;
-  author: string;
-  date: string;
-  iso?: string;
-  slug: string;
+  post: Post;
 }
-const { title, description, author, date, iso, slug } = Astro.props;
+const { title, summary, author, date, iso, slug, minutes } = Astro.props.post;
 const initials = author
   .split(/\s+/)
   .map((w) => w[0])
   .slice(0, 2)
   .join("")
   .toUpperCase();
-const related = posts.filter((p) => p.slug !== slug).slice(0, 3);
+const related = (await getPosts()).filter((p) => p.slug !== slug).slice(0, 3);
 ---
 
-<Layout title={`${title} — IDACOM`} description={description}>
+<Layout title={`${title} — IDACOM`} description={summary}>
   <article>
     <header class="article-head">
       <div class="container container--narrow">
@@ -35,7 +31,7 @@ const related = posts.filter((p) => p.slug !== slug).slice(0, 3);
           <span class="byline__avatar" aria-hidden="true">{initials}</span>
           <div>
             <strong>{author}</strong>
-            <span><time datetime={iso}>{date}</time> · 1 min de lectura</span>
+            <span><time datetime={iso}>{date}</time> · {minutes} min de lectura</span>
           </div>
         </div>
       </div>
@@ -73,7 +69,7 @@ const related = posts.filter((p) => p.slug !== slug).slice(0, 3);
           related.map((p) => (
             <a href={`/news/${p.slug}`} class="news-card">
               <div class="news-card__media">
-                {p.image && <img src={wix(p.image, 640, 400)} alt="" loading="lazy" />}
+                <NewsImage image={p.image} width={640} height={400} />
                 {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
               </div>
               <div class="news-card__meta"><time datetime={p.iso}>{p.date}</time></div>

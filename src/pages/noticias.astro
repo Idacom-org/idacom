@@ -2,7 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
-import { posts, wix } from "../data/site";
+import NewsImage from "../components/NewsImage.astro";
+import { getPosts } from "../data/news";
+
+const posts = await getPosts();
 ---
 
 <Layout title="Noticias — IDACOM" description="Últimas noticias, comunicados y actividades del Instituto de Acción Comunitaria (IDACOM).">
@@ -22,9 +25,9 @@ import { posts, wix } from "../data/site";
       <div class="grid grid--3" style="row-gap: clamp(2.5rem, 5vw, 4rem)">
         {
           posts.map((p, i) => (
-            <a href={`/news/${p.slug}`} class="news-card reveal" style={`--d:${(i % 3) * 0.08}s`} data-search={`${p.title} ${p.excerpt} ${p.author}`}>
+            <a href={`/news/${p.slug}`} class="news-card reveal" style={`--d:${(i % 3) * 0.08}s`} data-search={`${p.title} ${p.summary} ${p.author}`}>
               <div class="news-card__media">
-                {p.image && <img src={wix(p.image, 640, 400)} alt="" loading="lazy" />}
+                <NewsImage image={p.image} width={640} height={400} />
                 {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
               </div>
               <div class="news-card__meta">
@@ -33,7 +36,7 @@ import { posts, wix } from "../data/site";
                 {p.author}
               </div>
               <h3>{p.title}</h3>
-              <p>{p.excerpt}</p>
+              <p>{p.summary}</p>
             </a>
           ))
         }

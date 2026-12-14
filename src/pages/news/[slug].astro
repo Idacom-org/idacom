@@ -1,0 +1,54 @@
+---
+import { getImage, Image } from "astro:assets";
+import { render } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { getPosts, type Post } from "../../data/news";
+import { wix, wixFit } from "../../data/site";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { image, video, youtube, title } = post;
+const { Content } = await render(post.entry);
+const poster =
+  typeof image === "string"
+    ? wix(image, 1280, 720)
+    : video && image && (await getImage({ src: image, width: 1280, height: 720, fit: "cover" })).src;
+---
+
+<ArticleLayout post={post}>
+  <Fragment slot="media">
+    {
+      youtube ? (
+        <div class="article-media">
+          <button class="video-embed" data-youtube={youtube} aria-label={`Reproducir: ${title}`}>
+            <img src={poster} alt="" />
+            <span class="video-embed__btn"><Icon name="play" size={24} /></span>
+          </button>
+        </div>
+      ) : video ? (
+        <div class="article-media">
+          <video controls preload="metadata" poster={poster}>
+            <source src={video} type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        </div>
+      ) : image ? (
+        <figure class="article-media">
+          {typeof image === "string" ? (
+            <img src={wixFit(image, 1280)} alt={title} />
+          ) : (
+            <Image src={image} sizes="(min-width: 820px) 820px, 100vw" alt={title} loading="eager" />
+          )}
+        </figure>
+      ) : null
+    }
+  </Fragment>
+  <Content />
+</ArticleLayout>

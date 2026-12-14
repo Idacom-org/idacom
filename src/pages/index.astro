@@ -1,7 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
-import { site, posts, videos, funders, wix } from "../data/site";
+import NewsImage from "../components/NewsImage.astro";
+import { getPosts } from "../data/news";
+import { site, videos, funders, wix } from "../data/site";
 
 const heroSlides = ["/hero-1.jpg", "/hero-4.jpg", "/hero-2.jpg", "/hero-3.jpg"];
 const yearsActive = new Date().getFullYear() - site.founded;
@@ -37,7 +39,7 @@ const gallery = [
   { caption: "Taller de derechos de la mujer", img: "https://static.wixstatic.com/media/ea7cef_5d7de041bab0485b8645afd494d180a7~mv2.jpeg/v1/fill/w_400,h_300/ea7cef_5d7de041bab0485b8645afd494d180a7~mv2.jpeg" },
 ];
 
-const [lead, ...rest] = posts;
+const [lead, ...rest] = (await getPosts()).slice(0, 4);
 ---
 
 <Layout title="IDACOM — Instituto de Acción Comunitaria">
@@ -204,12 +206,12 @@ const [lead, ...rest] = posts;
 
       <a href={`/news/${lead.slug}`} class="news-card news-card--featured reveal">
         <div class="news-card__media">
-          <img src={wix(lead.image!, 900, 675)} alt="" loading="lazy" />
+          <NewsImage image={lead.image} width={900} height={675} />
         </div>
         <div class="news-card__body">
           <div class="news-card__meta"><span class="tag">Destacado</span><time datetime={lead.iso}>{lead.date}</time></div>
           <h3>{lead.title}</h3>
-          <p>{lead.excerpt}</p>
+          <p>{lead.summary}</p>
           <span class="link-arrow">Leer noticia <Icon name="arrow-right" size={18} /></span>
         </div>
       </a>
@@ -218,12 +220,12 @@ const [lead, ...rest] = posts;
         {rest.map((p, i) => (
           <a href={`/news/${p.slug}`} class="news-card reveal" style={`--d:${i * 0.08}s`}>
             <div class="news-card__media">
-              <img src={wix(p.image!, 640, 400)} alt="" loading="lazy" />
+              <NewsImage image={p.image} width={640} height={400} />
               {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
             </div>
             <div class="news-card__meta"><time datetime={p.iso}>{p.date}</time><span class="dot" />{p.author}</div>
             <h3>{p.title}</h3>
-            <p>{p.excerpt}</p>
+            <p>{p.summary}</p>
           </a>
         ))}
       </div>

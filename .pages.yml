@@ -1,0 +1,75 @@
+# Configuración del panel de noticias (https://app.pagescms.org).
+# Los campos deben coincidir con el esquema de src/content.config.ts.
+media:
+  - name: fotos
+    label: Fotos de noticias
+    input: src/assets/noticias
+    output: ../../assets/noticias
+    # Sin HEIC: el sitio no puede procesarlo y fallaría la publicación.
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  - name: noticias
+    label: Noticias
+    icon: News01
+    type: collection
+    path: src/content/noticias
+    # El nombre del archivo es la dirección de la noticia: /news/<nombre>
+    filename: "{primary}.md"
+    subfolders: false
+    create:
+      label: Nueva noticia
+    operations:
+      rename: false # cambiaría la dirección de una noticia ya compartida
+    view:
+      primary: title
+      fields: [title, date, author]
+      sort: [date, title]
+      search: [title, summary, author]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+        options:
+          maxlength: 150
+      - name: date
+        label: Fecha
+        description: Las noticias se ordenan por esta fecha. Una fecha futura **no** programa la publicación.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Autor
+        type: string
+        required: true
+        default: IDACOM
+      - name: summary
+        label: Resumen
+        description: Una o dos frases. Aparece en las tarjetas de noticias y en Google.
+        type: text
+        required: true
+        options:
+          maxlength: 250
+      - name: image
+        label: Foto principal
+        description: JPG, PNG o WebP. Si la noticia lleva un video de YouTube puedes dejarla vacía y se usará la miniatura del video.
+        type: image
+      - name: video
+        label: Video
+        description: Enlace de YouTube. Aparece al principio de la noticia, en lugar de la foto.
+        type: string
+        pattern:
+          regex: '^https://((www\.|m\.)?youtube\.com/(watch\?(.*&)?v=|shorts/|live/|embed/)[\w-]{11}|youtu\.be/[\w-]{11}|video\.wixstatic\.com/.+\.mp4).*$'
+          message: Pega el enlace completo de un video de YouTube, por ejemplo https://www.youtube.com/watch?v=ps3pnO6b28Q
+      - name: body
+        label: Texto
+        description: El primer párrafo se muestra más grande, como entrada.
+        type: rich-text
+        required: true
