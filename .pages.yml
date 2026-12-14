@@ -1,5 +1,6 @@
-# Configuración del panel de noticias (https://app.pagescms.org).
-# Los campos deben coincidir con el esquema de src/content.config.ts.
+# Configuración del panel de contenido (https://app.pagescms.org).
+# Los campos deben coincidir con src/content.config.ts y src/data/documents.ts.
+# Los campos ocultos external*, size y order conservan datos de contenido antiguo: no quitarlos.
 media:
   - name: fotos
     label: Fotos de noticias
@@ -9,6 +10,27 @@ media:
     extensions: [jpg, jpeg, png, webp]
     rename: safe
     maxsize: 10MB
+  - name: fotos-proyectos
+    label: Fotos de proyectos
+    input: src/assets/proyectos
+    output: ../../assets/proyectos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+  - name: fotos-boletines
+    label: Fotos de boletines
+    input: src/assets/boletines
+    output: ../assets/boletines
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+  - name: documentos
+    label: Documentos PDF
+    input: public/documentos
+    output: /documentos
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB # límite de Pages CMS
 
 content:
   - name: noticias
@@ -59,8 +81,13 @@ content:
           maxlength: 250
       - name: image
         label: Foto principal
-        description: JPG, PNG o WebP. Si la noticia lleva un video de YouTube puedes dejarla vacía y se usará la miniatura del video.
+        description: JPG, PNG o WebP. Si la noticia lleva un video de YouTube puedes dejarla vacía y se usará la miniatura del video. Las noticias antiguas conservan su foto aunque aquí aparezca vacía.
         type: image
+        options:
+          media: fotos
+      - name: externalImage
+        type: string
+        hidden: true
       - name: video
         label: Video
         description: Enlace de YouTube. Aparece al principio de la noticia, en lugar de la foto.
@@ -73,3 +100,163 @@ content:
         description: El primer párrafo se muestra más grande, como entrada.
         type: rich-text
         required: true
+        options:
+          media: fotos
+
+  - name: proyectos
+    label: Proyectos
+    icon: Folder01
+    type: collection
+    path: src/content/proyectos
+    # Sin el título, que suele ser demasiado largo para un nombre de archivo
+    filename: "{fields.year}-{fields.area}.md"
+    subfolders: false
+    create:
+      label: Nuevo proyecto
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, year, area]
+      sort: [year, title]
+      search: [title, area, location, funder]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: text
+        required: true
+        options:
+          maxlength: 300
+      - name: year
+        label: Año
+        description: Los proyectos más recientes aparecen primero.
+        type: number
+        required: true
+        options:
+          min: 1983
+          max: 2100
+      - name: area
+        label: Área
+        description: "Por ejemplo: Agua y saneamiento, Igualdad de género, Vivienda y habitabilidad."
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: location
+        label: Ubicación
+        description: "Por ejemplo: Batey Olivares · Ramón Santana, San Pedro de Macorís."
+        type: string
+        required: true
+      - name: funder
+        label: Financiador
+        type: string
+      - name: images
+        label: Fotos
+        description: Lo ideal son dos. Los proyectos antiguos conservan sus fotos aunque aquí aparezca vacío; si añades alguna, sustituye a todas las anteriores.
+        type: image
+        options:
+          media: fotos-proyectos
+          multiple:
+            max: 6
+      - name: externalImages
+        type: string
+        list: true
+        hidden: true
+      - name: order
+        type: number
+        hidden: true
+      - name: body
+        label: Texto
+        type: rich-text
+        required: true
+        options:
+          media: fotos-proyectos
+
+  - name: publicaciones
+    label: Publicaciones
+    icon: Book02
+    type: file
+    path: src/data/publicaciones.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: type
+        label: Tipo
+        description: "Por ejemplo: Estudio, Diagnóstico, Investigación, Guía, Libro."
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: file
+        label: PDF
+        description: Máximo 20 MB. Sin PDF, la publicación no se muestra en la web. Las antiguas conservan el suyo aunque aquí aparezca vacío.
+        type: file
+        options:
+          media: documentos
+      - name: externalFile
+        type: string
+        hidden: true
+      - name: size
+        type: string
+        hidden: true
+
+  - name: memorias
+    label: Memorias
+    icon: Calendar03
+    type: file
+    path: src/data/memorias.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: year
+        label: Año
+        description: Las memorias se ordenan solas por año. Las de 2017, 2019 y 2020 no están aquí porque superan los 20 MB.
+        type: number
+        required: true
+        options:
+          min: 1983
+          max: 2100
+      - name: file
+        label: PDF
+        description: Máximo 20 MB. Sin PDF, la memoria no se muestra en la web. Las antiguas conservan el suyo aunque aquí aparezca vacío.
+        type: file
+        options:
+          media: documentos
+      - name: externalFile
+        type: string
+        hidden: true
+      - name: size
+        type: string
+        hidden: true
+
+  - name: boletines
+    label: Boletines
+    icon: News01
+    type: file
+    path: src/data/boletines.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: image
+        label: Imagen
+        description: JPG, PNG o WebP. Sin imagen, el boletín no se muestra en la web. Los antiguos conservan la suya aunque aquí aparezca vacía.
+        type: image
+        options:
+          media: fotos-boletines
+      - name: externalImage
+        type: string
+        hidden: true

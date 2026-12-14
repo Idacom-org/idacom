@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
-import { publicaciones, doc } from "../data/site";
+import { getPublicaciones } from "../data/documents";
+
 const tones = ["", "doc__cover--sky", "doc__cover--ink", "doc__cover--sand"];
 ---
 
@@ -24,8 +25,8 @@ const tones = ["", "doc__cover--sky", "doc__cover--ink", "doc__cover--sand"];
       </p>
       <div class="docs">
         {
-          publicaciones.map((p, i) => (
-            <a class="doc reveal" style={`--d:${(i % 4) * 0.06}s`} href={doc(p.file)} target="_blank" rel="noopener">
+          getPublicaciones().map((p, i) => (
+            <a class="doc reveal" style={`--d:${(i % 4) * 0.06}s`} href={p.href} target="_blank" rel="noopener">
               <div class={`doc__cover ${tones[i % tones.length]}`}>
                 <span class="doc__brand">IDACOM</span>
                 <div>

@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
-import NewsImage from "../components/NewsImage.astro";
+import Photo from "../components/Photo.astro";
 import { getPosts } from "../data/news";
 
 const posts = await getPosts();
@@ -27,7 +27,7 @@ const posts = await getPosts();
           posts.map((p, i) => (
             <a href={`/news/${p.slug}`} class="news-card reveal" style={`--d:${(i % 3) * 0.08}s`} data-search={`${p.title} ${p.summary} ${p.author}`}>
               <div class="news-card__media">
-                <NewsImage image={p.image} width={640} height={400} />
+                <Photo image={p.image} width={640} height={400} />
                 {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
               </div>
               <div class="news-card__meta">

@@ -1,7 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import Icon from "../components/Icon.astro";
-import NewsImage from "../components/NewsImage.astro";
+import Photo from "../components/Photo.astro";
 import { getPosts, type Post } from "../data/news";
 
 interface Props {
@@ -69,7 +69,7 @@ const related = (await getPosts()).filter((p) => p.slug !== slug).slice(0, 3);
           related.map((p) => (
             <a href={`/news/${p.slug}`} class="news-card">
               <div class="news-card__media">
-                <NewsImage image={p.image} width={640} height={400} />
+                <Photo image={p.image} width={640} height={400} />
                 {p.video && <span class="news-card__play"><Icon name="play" size={14} /> Video</span>}
               </div>
               <div class="news-card__meta"><time datetime={p.iso}>{p.date}</time></div>

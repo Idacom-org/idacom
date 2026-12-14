@@ -2,35 +2,51 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
-import projects from "../data/projects.json";
-import { wix } from "../data/site";
+import Photo from "../components/Photo.astro";
+import { getCollection, render } from "astro:content";
+import { fullSize } from "../data/photos";
+
+const entries = (await getCollection("proyectos")).sort(
+  (a, b) =>
+    b.data.year - a.data.year ||
+    (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
+    a.data.title.localeCompare(b.data.title, "es"),
+);
+const projects = await Promise.all(
+  entries.map(async (entry) => {
+    const { images, externalImages, ...data } = entry.data;
+    const { Content } = await render(entry);
+    return { ...data, id: entry.id, Content, images: images.length ? images : externalImages };
+  }),
+);
+const years = [...new Set([projects.at(-1)?.year, projects[0]?.year])].join("–");
 ---
 
 <Layout
   title="Proyectos — IDACOM"
-  description="Proyectos ejecutados por el Instituto de Acción Comunitaria (IDACOM) en San Pedro de Macorís, San Cristóbal y Samaná: agua, vivienda, salud, igualdad de género y desarrollo económico."
+  description="Proyectos ejecutados por el Instituto de Acción Comunitaria (IDACOM) en comunidades de República Dominicana: agua, vivienda, salud, igualdad de género y desarrollo económico."
 >
   <PageHeader
-    title="Proyectos ejecutados en 2020"
+    title="Proyectos ejecutados"
     eyebrow="Proyectos"
     subtitle="Intervenciones en agua y saneamiento, vivienda, salud, igualdad de género, desarrollo económico y respuesta humanitaria, en alianza con la cooperación internacional."
     image="/hero-4.jpg"
   >
     <div class="page-head__meta">
       <span class="tag tag--light">{projects.length} proyectos</span>
-      <span class="tag tag--light">San Pedro de Macorís · San Cristóbal · Samaná</span>
+      <span class="tag tag--light">{years}</span>
     </div>
   </PageHeader>
 
   <section class="section">
     <div class="container">
       <nav class="proj-index reveal" aria-label="Índice de proyectos" style="margin-bottom: clamp(3rem, 6vw, 5rem)">
-        {projects.map((p, i) => <a href={`#proyecto-${i + 1}`}>{String(i + 1).padStart(2, "0")} · {p.area}</a>)}
+        {projects.map((p, i) => <a href={`#${p.id}`}>{String(i + 1).padStart(2, "0")} · {p.area}</a>)}
       </nav>
 
       {
         projects.map((p, i) => (
-          <article class={`project ${i % 2 ? "project--reverse" : ""}`} id={`proyecto-${i + 1}`}>
+          <article class={`project ${i % 2 ? "project--reverse" : ""}`} id={p.id}>
             <div class="project__text">
               <header class="project__head reveal">
                 <span class="project__num">Proyecto {String(i + 1).padStart(2, "0")}</span>
@@ -38,17 +54,19 @@ import { wix } from "../data/site";
                 <h2>{p.title}</h2>
               </header>
               <dl class="project__meta reveal">
+                <dt>Año</dt>
+                <dd>{p.year}</dd>
                 <dt>Ubicación</dt>
                 <dd>{p.location}</dd>
-                <dt>Financiador</dt>
-                <dd>{p.funder}</dd>
+                {p.funder && <dt>Financiador</dt>}
+                {p.funder && <dd>{p.funder}</dd>}
               </dl>
-              <div class="prose reveal" set:html={p.body} />
+              <div class="prose reveal"><p.Content /></div>
             </div>
             <div class="project__media reveal" style="--d:.1s">
-              {p.images.map((img, n) => (
-                <button class="tile" data-lightbox={`p${i}`} data-caption={p.title} data-full={wix(img.src, 1400, 1050)}>
-                  <img src={wix(img.src, n === 0 ? 900 : 600, n === 0 ? 675 : 600)} alt={img.alt} loading="lazy" />
+              {p.images.map(async (img, n) => (
+                <button class="tile" data-lightbox={`p${i}`} data-caption={p.title} data-full={await fullSize(img, 1400, 1050)}>
+                  <Photo image={img} width={n === 0 ? 900 : 600} height={n === 0 ? 675 : 600} alt={`${p.title} (foto ${n + 1})`} />
                 </button>
               ))}
             </div>

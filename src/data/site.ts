@@ -48,30 +48,16 @@ export function wixFit(src: string, size: number) {
   return wix(src, size, size).replace("/v1/fill/", "/v1/fit/");
 }
 
-/** Documents formerly on idacom.info are still served from Wix's document CDN. */
-export const doc = (file: string) => `https://docs.wixstatic.com/ugd/${file}`;
-
-export const memorias = [
-  { year: "2020", file: "ea7cef_6c160490f9864ac9be42b2562327a9b8.pdf", size: "203 MB" },
-  { year: "2019", file: "ea7cef_1fcca59712d74dbe8f90be58ca5c3622.pdf", size: "233 MB" },
-  { year: "2018", file: "ea7cef_acf4fb65a7e444349e33307440e7803e.pdf", size: "8 MB" },
-  { year: "2017", file: "ea7cef_fa22edde05a24303a1a1948fec4c5636.pdf", size: "429 MB" },
-  { year: "2016", file: "ea7cef_6d4af491d08d46c9989af2e05f862662.pdf", size: "5 MB" },
-  { year: "2015", file: "ea7cef_38c310d3c66a47a6b70b10ccbcda396a.pdf", size: "1 MB" },
-  { year: "2014", file: "ea7cef_d3172f49e5294378b443cb51ea45e537.pdf", size: "3 MB" },
-  { year: "2007", file: "ea7cef_b81ce17eb9cd46c79bf1d1c36eb06173.pdf", size: "1 MB" },
+// Documentos que superan el límite de 20 MB del panel: siguen en Wix y solo se cambian aquí.
+// El resto se edita en Pages CMS (memorias.json y publicaciones.json).
+export const memoriasFijas = [
+  { year: 2020, externalFile: "https://docs.wixstatic.com/ugd/ea7cef_6c160490f9864ac9be42b2562327a9b8.pdf", size: "203 MB" },
+  { year: 2019, externalFile: "https://docs.wixstatic.com/ugd/ea7cef_1fcca59712d74dbe8f90be58ca5c3622.pdf", size: "233 MB" },
+  { year: 2017, externalFile: "https://docs.wixstatic.com/ugd/ea7cef_fa22edde05a24303a1a1948fec4c5636.pdf", size: "429 MB" },
 ];
 
-export const publicaciones = [
-  { title: "Erradicación de la Violencia de Género", type: "Diagnóstico", file: "ea7cef_39dd0d1580ad46618b8884cdc179cdcb.pdf", size: "2 MB" },
-  { title: "Investigación para la Erradicación de la Violencia", type: "Investigación", file: "ea7cef_f072257feb43403a98a1cef57aab92b9.pdf", size: "2 MB" },
-  { title: "Diagnóstico REDAVI", type: "Diagnóstico", file: "ea7cef_46775d4efd4145bda3788eeef0667ebd.pdf", size: "2 MB" },
-  { title: "Diagnóstico Tolerancia Social San Cristóbal", type: "Diagnóstico", file: "ea7cef_f7e2bcb9c04b4b209879ede4b83b9304.pdf", size: "17 MB" },
-  { title: "Directorio San Cristóbal", type: "Directorio", file: "ea7cef_e653576d071049cd8964b893841913de.pdf", size: "0,6 MB" },
-  { title: "Estrategia de Transformación del Batey", type: "Estrategia", file: "ea7cef_d0fba2e1fa5f4777873d3205eee11b1a.pdf", size: "0,1 MB" },
-  { title: "Estudio Situación Mujer Bateyana", type: "Estudio", file: "ea7cef_03839208a7d141c6b94c7df694ae6764.pdf", size: "28 MB" },
-  { title: "Guía de Educación Psicoemocional para Familias", type: "Guía", file: "ea7cef_45ebf78ddb1c498dbd787d8ec76235f6.pdf", size: "11 MB" },
-  { title: "Generando Igualdad de Género", type: "Libro", file: "ea7cef_a52a0e13f4974207a61299d6bb33eba3.pdf", size: "12 MB" },
+export const publicacionesFijas = [
+  { title: "Estudio Situación Mujer Bateyana", type: "Estudio", externalFile: "https://docs.wixstatic.com/ugd/ea7cef_03839208a7d141c6b94c7df694ae6764.pdf", size: "28 MB" },
 ];
 
 export const videos = [

@@ -3,7 +3,7 @@ title: ¿Qué se sabe hasta ahora sobre el caso del niño desaparecido en Jaraba
 date: 2025-04-03
 author: IDACOM
 summary: Las autoridades han reconstruido la escena donde Roldanis Calderón, de tres años, fue visto por última vez.
-image: https://static.wixstatic.com/media/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg/v1/fill/w_823,h_463,al_c,lg_1,q_85,enc_avif,quality_auto/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg
+externalImage: https://static.wixstatic.com/media/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg/v1/fill/w_823,h_463,al_c,lg_1,q_85,enc_avif,quality_auto/ea7cef_aef5e5a2a2754bebb2ab7a5e01005d4d~mv2.jpg
 ---
 
 Las autoridades han reconstruido la escena donde Roldanis Calderón, de tres años, fue visto por última vez.

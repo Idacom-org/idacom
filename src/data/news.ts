@@ -7,7 +7,7 @@ function youtubeId(url = "") {
 }
 
 function toPost(entry: CollectionEntry<"noticias">) {
-  const { title, summary, author, date, image, video } = entry.data;
+  const { title, summary, author, date, image, externalImage, video } = entry.data;
   const youtube = youtubeId(video);
   const words = entry.body?.split(/\s+/).length ?? 0;
   return {
@@ -18,7 +18,7 @@ function toPost(entry: CollectionEntry<"noticias">) {
     author,
     date: dateFormat.format(date),
     iso: date.toISOString().slice(0, 10),
-    image: image ?? (youtube && `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`),
+    image: image ?? externalImage ?? (youtube && `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`),
     video,
     youtube,
     minutes: Math.max(1, Math.round(words / 200)),

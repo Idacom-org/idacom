@@ -1,8 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
-import boletines from "../data/boletines.json";
-import { wix } from "../data/site";
+import { getCollection } from "astro:content";
+import Photo from "../components/Photo.astro";
+import { fullSize } from "../data/photos";
+
+const boletines = (await getCollection("boletines"))
+  .sort((a, b) => Number(a.id) - Number(b.id))
+  .flatMap(({ data }) => {
+    const image = data.image ?? data.externalImage;
+    return image ? [{ title: data.title, image }] : [];
+  });
 ---
 
 <Layout title="Boletines — IDACOM" description="Boletines informativos del Instituto de Acción Comunitaria (IDACOM): actividades, logros e impacto de nuestro trabajo en las comunidades.">
@@ -16,10 +24,10 @@ import { wix } from "../data/site";
     <div class="container">
       <div class="bulletins">
         {
-          boletines.map((b, i) => (
-            <button class="bulletin reveal" style={`--d:${(i % 4) * 0.06}s`} data-lightbox="boletines" data-caption={b.title} data-full={wix(b.src, 1200, 1200)}>
+          boletines.map(async (b, i) => (
+            <button class="bulletin reveal" style={`--d:${(i % 4) * 0.06}s`} data-lightbox="boletines" data-caption={b.title} data-full={await fullSize(b.image, 1200, 1200)}>
               <span class="tile">
-                <img src={wix(b.src, 600, 600)} alt={b.title} loading="lazy" />
+                <Photo image={b.image} width={600} height={600} alt={b.title} />
               </span>
               <strong>{b.title}</strong>
             </button>

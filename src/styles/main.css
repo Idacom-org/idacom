@@ -584,6 +584,7 @@ em.accent { font-style: italic; color: var(--green-600); font-variation-settings
 .project__media { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 1rem; }
 .project__media .tile { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
 .project__media .tile:nth-child(2) { width: 72%; justify-self: end; margin-top: -18%; border: 6px solid var(--paper); aspect-ratio: 1 / 1; box-shadow: var(--shadow); }
+.project__media .tile:nth-child(n + 3) { margin-top: -18%; }
 
 /* ---------- Gallery page ---------- */
 .chip-nav {

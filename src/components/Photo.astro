@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import { wix } from "../data/site";
+import type { Photo } from "../data/photos";
+
+interface Props {
+  image?: Photo;
+  width: number;
+  height: number;
+  alt?: string;
+}
+const { image, width, height, alt = "" } = Astro.props;
+---
+
+{
+  image &&
+    (typeof image === "string" ? (
+      <img src={wix(image, width, height)} alt={alt} loading="lazy" />
+    ) : (
+      <Image src={image} width={width} height={height} fit="cover" alt={alt} loading="lazy" />
+    ))
+}
